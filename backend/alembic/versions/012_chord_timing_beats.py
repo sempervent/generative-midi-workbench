@@ -67,4 +67,3 @@ def downgrade() -> None:
     op.drop_constraint("ck_chord_events_strum_beats_non_negative", "chord_events")
     op.drop_column("chord_events", "humanize_beats")
     op.drop_column("chord_events", "strum_beats")
-

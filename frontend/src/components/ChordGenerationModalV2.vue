@@ -1054,4 +1054,3 @@ function handleOverlayClick(event: MouseEvent) {
   margin-bottom: 0.75rem;
 }
 </style>
-

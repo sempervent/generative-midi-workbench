@@ -1,6 +1,7 @@
 # Polyrhythms
 
-MIDINecromancer supports polyrhythms, allowing you to create complex rhythmic patterns where different tracks or clips run different cycle lengths simultaneously.
+MIDINecromancer supports polyrhythms, allowing you to create complex rhythmic patterns where different tracks or
+clips run different cycle lengths simultaneously.
 
 ## What are Polyrhythms?
 
@@ -11,6 +12,7 @@ A polyrhythm occurs when two or more rhythms with different cycle lengths play s
 - **7:4** - Seven beats against four (creates a complex, shifting feel)
 
 In MIDINecromancer, polyrhythms are defined using **Polyrhythm Profiles** that specify:
+
 - **Steps**: The number of grid subdivisions in the cycle
 - **Pulses**: The number of active onsets (hits) in the cycle
 - **Cycle Beats**: The length of the cycle in beats
@@ -44,6 +46,7 @@ The preview button creates a `Tone.Part` and schedules all polyrhythm events wit
 - Respects mute/solo settings if previewing within a clip context
 
 If preview doesn't play, check:
+
 - Browser console for AudioContext warnings
 - Ensure you've clicked the preview button (user gesture required)
 - Check debug logs with `localStorage.setItem('midinecromancer:debug:polyrhythm', 'true')`
@@ -75,12 +78,14 @@ The relationship between steps, pulses, and cycle beats determines the feel:
 - **Cycle Beats** define how long the cycle takes in musical time
 
 For example:
+
 - Steps=5, Pulses=3, Cycle Beats=4.0 means: 3 hits distributed over 5 steps, repeating every 4 beats
 - Steps=7, Pulses=4, Cycle Beats=3.0 means: 4 hits over 7 steps, repeating every 3 beats (creates a 7:3 feel)
 
 ## LCM Alignment
 
-When multiple polyrhythm cycles coexist in different tracks, MIDINecromancer uses **Least Common Multiple (LCM) alignment** for:
+When multiple polyrhythm cycles coexist in different tracks, MIDINecromancer uses **Least Common Multiple
+(LCM) alignment** for:
 
 1. **Visualization**: The piano roll shows a grid aligned to the LCM of all active cycles
 2. **Export**: MIDI events are aligned to the LCM grid to ensure stable tick positions
@@ -88,10 +93,12 @@ When multiple polyrhythm cycles coexist in different tracks, MIDINecromancer use
 ### Example
 
 If you have:
+
 - Track A: 3-step cycle
 - Track B: 4-step cycle
 
-The LCM is 12, so the visualization grid will show 12 subdivisions per cycle, and all events will align to this grid.
+The LCM is 12, so the visualization grid will show 12 subdivisions per cycle, and all events will align to
+this grid.
 
 ## Assigning Polyrhythms to Clips
 
@@ -104,7 +111,8 @@ Currently, polyrhythm generation is available through the API. Future UI updates
 
 ## MIDI Export
 
-Polyrhythm events are exported to MIDI with fractional beat positions converted to ticks using deterministic rounding (round half to even). This ensures:
+Polyrhythm events are exported to MIDI with fractional beat positions converted to ticks using deterministic
+rounding (round half to even). This ensures:
 
 - Stable tick positions across exports
 - Correct playback in external MIDI software
@@ -116,7 +124,7 @@ The export uses a PPQ (ticks per quarter note) of 480, providing sufficient reso
 
 ### 3:2 Clave (Latin feel)
 
-```
+```text
 Steps: 3
 Pulses: 2
 Cycle Beats: 2.0
@@ -125,7 +133,7 @@ Rotation: 0
 
 ### 5:4 Techno Pattern
 
-```
+```text
 Steps: 5
 Pulses: 4
 Cycle Beats: 4.0
@@ -134,7 +142,7 @@ Rotation: 0
 
 ### 7:4 Complex Pattern
 
-```
+```text
 Steps: 7
 Pulses: 4
 Cycle Beats: 4.0
@@ -180,4 +188,3 @@ Set `grid_mode` to `"polyrhythm"` and `polyrhythm_profile_id` to the profile ID 
 - **Deterministic**: Same seed + same profile = same pattern
 - **Fractional Beats**: Cycle beats can be fractional (e.g., 3.5 beats) for more complex timings
 - **Swing Support**: Optional swing can be applied to off-beat steps
-

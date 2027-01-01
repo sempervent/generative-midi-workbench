@@ -2,11 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
 ## [Unreleased]
 
 ### Added
+
 - **Debug Instrumentation**: Added comprehensive debug logging system
-  - Debug flags via localStorage: `midinecromancer:debug:gen`, `midinecromancer:debug:playback`, `midinecromancer:debug:polyrhythm`, `midinecromancer:debug:muteSolo`
+  - Debug flags via localStorage: `midinecromancer:debug:gen`, `midinecromancer:debug:playback`,
+    `midinecromancer:debug:polyrhythm`, `midinecromancer:debug:muteSolo`
   - Debug utilities in `frontend/src/utils/debug.ts` for consistent logging across components
   - Enhanced playback plan logging with track/clip filtering details
 - **Polyrhythm Preview Audio**: Fixed polyrhythm preview to actually play audio
@@ -66,51 +71,6 @@ All notable changes to this project will be documented in this file.
   - `POST /api/v1/clips/{clip_id}/preview-regenerate` - Preview regeneration
   - Deterministic seed generation based on project ID, clip ID, kind, seed, and variation
 
-### Changed
-- **Chord Timing**: Migrated from milliseconds to beats for strum and humanize
-  - New database fields: `strum_beats`, `humanize_beats` (migration 012)
-  - Legacy `strum_ms` and `humanize_ms` fields retained for backward compatibility
-  - Chord rendering now uses beat-based calculations for consistent behavior across BPM
-  - Frontend chord editor UI updated to use beats exclusively
-- **Chord Editor UI**: Complete redesign with producer-focused controls
-  - Beat-based sliders and inputs with clear unit labels
-  - Quick duration buttons for common values
-  - Strum preset dropdown for musical values
-  - Timing preview text explaining strum/humanize effects
-  - Improved layout and visual hierarchy
-
-### Fixed
-- **Frontend Boot Issues**: Fixed critical runtime errors preventing app from loading
-  - Fixed `DEBUG is not defined` error in `playbackPlan.ts` by using proper debug flag checks (`import.meta.env.DEV` and localStorage)
-  - Added missing `Tone` import in `PolyrhythmEditor.vue`
-  - Fixed `ChordGenerationModal` component resolution by ensuring proper import in `ArrangementPanel.vue`
-  - Fixed `TrackPopover` props warnings by explicitly declaring all props (`projectId`, `bpm`, `timeSignatureNum`, `timeSignatureDen`)
-  - All components now load without runtime errors or Vue warnings
-- **Playback Robustness**: Improved playback error handling
-  - Playback no longer crashes if debug flags are absent
-  - Safe debug logging using environment checks and localStorage flags
-  - AudioContext warnings handled gracefully (expected browser behavior, doesn't block functionality)
-- **Mute/Solo Semantics**: Fixed mute/solo behavior across UI, playback, and export
-  - ArrangementPanel now correctly uses `is_muted` and `is_soloed` fields consistently
-  - Backend arrangement service correctly computes `mute` from clip/track `is_muted` state
-  - Mute/solo toggles properly persist to backend and affect playback
-  - Playback plan correctly implements: "if any track/clip soloed → only soloed play, else exclude muted"
-  - Export respects mute/solo flags (already implemented, verified working)
-- **Polyrhythm Preview**: Verified and documented preview audio functionality
-  - Preview creates `Tone.Part` and schedules events correctly
-  - AudioContext properly started on user gesture via `ensureAudioStarted()`
-  - Preview stops automatically after cycle completes (or 8 seconds max)
-  - Debug logging available via `localStorage.setItem('midinecromancer:debug:polyrhythm', 'true')`
-- Chord editor now properly refreshes arrangement after save
-- Chord lane clicking opens editor modal correctly
-- Chord events update immediately in UI after edits
-
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-
-## [Unreleased]
-
-### Added
 - **Segment Creation Modal**: Comprehensive modal for creating and configuring musical segments
   - Click empty space in arrangement lanes to open modal
   - Select which segments to generate (beats, chords, bass, melody)
@@ -127,54 +87,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Backend tests for deterministic output and preview/apply modes
   - Documentation: `docs/segments.md` explaining segment generation workflow
 
-### Fixed
-- **Arrangement Card Hover and Click**: Fixed hover behavior and click detection in arrangement cards
-  - Replaced JavaScript-based hover detection with pure CSS hover for better performance
-  - Fixed click detection by tracking initial mouse position to distinguish clicks from drags
-  - Quick toggle buttons (mute, solo, duplicate) now appear on hover using CSS transitions
-  - Fixed missing `dragStartPos` ref that was causing click detection to fail
-  - Removed unused `onMounted`/`onUnmounted` imports and lifecycle hooks
-- **Mute/Solo Functionality**: Fixed and enhanced mute/solo support for clips
-  - Added `is_soloed` field to `ClipUpdate` interface
-  - Added solo toggle button to arrangement cards (appears on hover)
-  - Added `handleSoloToggle` function in `ArrangementPanel` to persist solo state
-  - Fixed `handlePopoverApply` to correctly map `is_soloed` from segment to clip update
-  - Solo state now properly persists when applying changes from `TrackPopover`
-  - Playback already correctly filters clips based on solo state (no changes needed)
-- **Toggle Solo Function**: Added missing `toggleSolo` method to `tracksApi` and backend endpoint
-  - Frontend now has `tracksApi.toggleSolo(trackId, soloed)` method
-  - Backend endpoint: `PATCH /api/v1/tracks/{track_id}/solo`
-  - Solo state now persists and affects playback correctly
-- **Chord Editor**: Implemented chord editing functionality
-  - Created `ChordEditor.vue` component for editing chord properties
-  - Clicking chords in `ChordLane` now opens editor modal
-  - Editor allows editing intensity, voicing, inversion, strum, humanize, duration, enabled, and locked states
-  - Changes persist immediately to backend
-- **Arrangement Hover**: Fixed hover interactions in arrangement panel
-  - Cards now have proper z-index to appear above grid lines
-  - Empty space hint shows on hover with proper pointer-events handling
-  - Grid lines have `pointer-events: none` to not block card interactions
-- **Playback Mute/Solo**: Fixed playback to respect track-level solo
-  - Playback now filters tracks based on mute/solo logic (matches backend logic)
-  - If any track is soloed, only soloed tracks play
-  - Muted tracks are excluded from playback
-- **Chord Update Lock Logic**: Fixed chord update endpoint to allow unlocking locked chords
-  - Previously, locked chords could not be updated at all, even to unlock them
-  - Now allows updates when: chord is unlocked, or update is trying to unlock, or only updating lock status
-  - Prevents updates to other fields when chord is locked (with clear error message)
-- **Arrangement Panel Fixes**: Fixed critical regressions preventing arrangement panel from working
-  - Fixed 404 error: corrected API endpoint URL from `/api/v1/projects/{id}/arrangement/panel` to `/projects/{id}/arrangement/panel` (baseURL already includes `/api/v1`)
-  - Removed stale `ClipEditorModal` references from `ComposerView.vue` that were causing Vue warnings
-  - Removed undefined `selectedClipSegment` and `clipEditorOpen` properties
-  - Fixed click handler signature mismatch: `ArrangementCard` now correctly emits `(segment, shift)` instead of `(event, segment)`
-  - Improved popover click handling: added `requestAnimationFrame` for DOM readiness and better overlay click detection
-  - Fixed empty space click handling: added `stopPropagation` to prevent event bubbling
-  - Fixed card ref collection: properly extracts element from Vue component ref
-  - All Vue warnings resolved: no more "Failed to resolve component" or "property not defined" errors
-  - Arrangement panel now loads successfully and displays cards correctly
-  - Click-to-edit popover now opens reliably on card click
-
-### Added
 - **Arrangement UX Overhaul: Contextual Track Popovers**
   - Click any arrangement card to open a smart, contextual popover
   - Click empty space to create new clips
@@ -254,42 +166,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Loop state persisted in localStorage
   - Works with all event types: notes, chords, bass, and polyrhythm lanes
 - **Playback Architecture Documentation**: Added `docs/playback.md` documenting current and new playback architecture
-- **Mute/Solo Functionality**: Implemented comprehensive mute and solo support across tracks, clips, and polyrhythm lanes.
+- **Mute/Solo Functionality**: Implemented comprehensive mute and solo support across tracks, clips, and polyrhythm
+  lanes.
   - Added `Clip.is_muted` and `Clip.is_soloed` fields (migration 005)
   - Created `services/playback_filter.py` with centralized mute/solo resolution logic
   - Added API endpoints for toggling track and clip mute/solo states
   - Frontend mute toggle now persists to backend and affects playback
   - Export now respects mute/solo flags
-- **Tick Conversion Utilities**: Created `music/ticks.py` with canonical timing conversion functions for consistent tick calculations across the application.
+- **Tick Conversion Utilities**: Created `music/ticks.py` with canonical timing conversion functions for consistent tick
+  calculations across the application.
 
-### Fixed
-- **Middle Pane Rendering Regression**: Fixed broken middle track displays (Drums/Chords/Bass/Melody)
-  - PianoRoll now uses proper timing calculations (no hardcoded 1920 ticks/bar)
-  - ChordLane correctly displays chord events with proper positioning
-  - Both components now account for clip and track offsets
-  - Added ResizeObserver for dynamic container sizing
-  - Added dev diagnostics overlay (Ctrl+Shift+D) for debugging
-  - Centralized timing utilities in `frontend/src/music/timing.ts`
-  - Added visual event adapters for unified rendering
-  - Fixed container sizing issues (explicit heights, overflow handling)
-  - Added runtime validation for tick values (prevents NaN/undefined)
-- **Chord Generation Visibility**: Fixed chord generation to properly display in UI after generation
-- **Polyrhythm Offset Alignment**: Fixed polyrhythm lane rendering to respect clip and track offsets
-- **Tone.js Scheduling**: Fixed "Start time must be strictly greater" error by using proper musical time format and sorting events
-- **Mute Toggle**: Fixed mute toggle in frontend to actually persist state and affect playback
-- **Playback Filtering**: Playback now correctly filters muted tracks and clips
-- **Export Filtering**: MIDI export now excludes muted tracks and clips
-
-### Changed
-- Updated `ClipInArrangement` schema to include `is_muted` and `is_soloed` fields
-- Updated frontend types to include clip mute/solo state
-
-### In Progress
-- Polyrhythm timing alignment fixes
-- Chord rendering and UI
-- Bass generation and UI
-
-### Added
 - **Docker Compose Dev/Prod Profiles**: Complete Docker setup with development and production configurations
   - Dev profile: Hot reload backend (uvicorn --reload) and frontend (Vite HMR) with bind mounts
   - Prod profile: Immutable images, Gunicorn + Uvicorn workers, static frontend served via nginx
@@ -305,8 +191,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Build: npm run build for static assets
   - Prod: Nginx Alpine serving dist/ with SPA routing and API proxy
 - **Environment Configuration**: `.env.example` with all required variables
-- **Docker Makefile Targets**: `make docker-dev`, `make docker-prod`, `make docker-down`, `make docker-logs`, `make docker-clean`
-- **Docker Documentation**: Comprehensive guide in `docs/docker.md` with dev/prod workflows, troubleshooting, and best practices
+- **Docker Makefile Targets**: `make docker-dev`, `make docker-prod`, `make docker-down`, `make docker-logs`, `make
+  docker-clean`
+- **Docker Documentation**: Comprehensive guide in `docs/docker.md` with dev/prod workflows, troubleshooting, and best
+  practices
 - **Theory Overlay + Suggestion Engine**: Interactive musical cheat sheet with theory-aware suggestions
   - Harmony suggestions: next chord, cadence endings, borrowed chords
   - Rhythm suggestions: ghost notes, lane rotations, density variations
@@ -325,12 +213,140 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Theory Overlay UI**: Panel component with tabs, parameter controls, and suggestion cards
 - **Documentation**: Comprehensive suggestions guide with examples and API usage
 
+### Changed
+
+- **Chord Timing**: Migrated from milliseconds to beats for strum and humanize
+  - New database fields: `strum_beats`, `humanize_beats` (migration 012)
+  - Legacy `strum_ms` and `humanize_ms` fields retained for backward compatibility
+  - Chord rendering now uses beat-based calculations for consistent behavior across BPM
+  - Frontend chord editor UI updated to use beats exclusively
+- **Chord Editor UI**: Complete redesign with producer-focused controls
+  - Beat-based sliders and inputs with clear unit labels
+  - Quick duration buttons for common values
+  - Strum preset dropdown for musical values
+  - Timing preview text explaining strum/humanize effects
+  - Improved layout and visual hierarchy
+
+- Updated `ClipInArrangement` schema to include `is_muted` and `is_soloed` fields
+- Updated frontend types to include clip mute/solo state
+
+- Clip model now includes `grid_mode` and `polyrhythm_profile_id` fields (legacy support maintained)
+- MIDI export now explicitly handles fractional beat positions with deterministic rounding
+- MIDI export now renders polyrhythm lanes to notes before export
+- Backend Makefile: Added `fmt` and `lint-fix` targets
+- Frontend package.json: Added `format`, `lint`, and `check` scripts using Biome
+
+### Fixed
+
+- **Frontend Boot Issues**: Fixed critical runtime errors preventing app from loading
+  - Fixed `DEBUG is not defined` error in `playbackPlan.ts` by using proper debug flag checks (`import.meta.env.DEV` and
+    localStorage)
+  - Added missing `Tone` import in `PolyrhythmEditor.vue`
+  - Fixed `ChordGenerationModal` component resolution by ensuring proper import in `ArrangementPanel.vue`
+  - Fixed `TrackPopover` props warnings by explicitly declaring all props (`projectId`, `bpm`, `timeSignatureNum`,
+    `timeSignatureDen`)
+  - All components now load without runtime errors or Vue warnings
+- **Playback Robustness**: Improved playback error handling
+  - Playback no longer crashes if debug flags are absent
+  - Safe debug logging using environment checks and localStorage flags
+  - AudioContext warnings handled gracefully (expected browser behavior, doesn't block functionality)
+- **Mute/Solo Semantics**: Fixed mute/solo behavior across UI, playback, and export
+  - ArrangementPanel now correctly uses `is_muted` and `is_soloed` fields consistently
+  - Backend arrangement service correctly computes `mute` from clip/track `is_muted` state
+  - Mute/solo toggles properly persist to backend and affect playback
+  - Playback plan correctly implements: "if any track/clip soloed → only soloed play, else exclude muted"
+  - Export respects mute/solo flags (already implemented, verified working)
+- **Polyrhythm Preview**: Verified and documented preview audio functionality
+  - Preview creates `Tone.Part` and schedules events correctly
+  - AudioContext properly started on user gesture via `ensureAudioStarted()`
+  - Preview stops automatically after cycle completes (or 8 seconds max)
+  - Debug logging available via `localStorage.setItem('midinecromancer:debug:polyrhythm', 'true')`
+- Chord editor now properly refreshes arrangement after save
+- Chord lane clicking opens editor modal correctly
+- Chord events update immediately in UI after edits
+
+- **Arrangement Card Hover and Click**: Fixed hover behavior and click detection in arrangement cards
+  - Replaced JavaScript-based hover detection with pure CSS hover for better performance
+  - Fixed click detection by tracking initial mouse position to distinguish clicks from drags
+  - Quick toggle buttons (mute, solo, duplicate) now appear on hover using CSS transitions
+  - Fixed missing `dragStartPos` ref that was causing click detection to fail
+  - Removed unused `onMounted`/`onUnmounted` imports and lifecycle hooks
+- **Mute/Solo Functionality**: Fixed and enhanced mute/solo support for clips
+  - Added `is_soloed` field to `ClipUpdate` interface
+  - Added solo toggle button to arrangement cards (appears on hover)
+  - Added `handleSoloToggle` function in `ArrangementPanel` to persist solo state
+  - Fixed `handlePopoverApply` to correctly map `is_soloed` from segment to clip update
+  - Solo state now properly persists when applying changes from `TrackPopover`
+  - Playback already correctly filters clips based on solo state (no changes needed)
+- **Toggle Solo Function**: Added missing `toggleSolo` method to `tracksApi` and backend endpoint
+  - Frontend now has `tracksApi.toggleSolo(trackId, soloed)` method
+  - Backend endpoint: `PATCH /api/v1/tracks/{track_id}/solo`
+  - Solo state now persists and affects playback correctly
+- **Chord Editor**: Implemented chord editing functionality
+  - Created `ChordEditor.vue` component for editing chord properties
+  - Clicking chords in `ChordLane` now opens editor modal
+  - Editor allows editing intensity, voicing, inversion, strum, humanize, duration, enabled, and locked states
+  - Changes persist immediately to backend
+- **Arrangement Hover**: Fixed hover interactions in arrangement panel
+  - Cards now have proper z-index to appear above grid lines
+  - Empty space hint shows on hover with proper pointer-events handling
+  - Grid lines have `pointer-events: none` to not block card interactions
+- **Playback Mute/Solo**: Fixed playback to respect track-level solo
+  - Playback now filters tracks based on mute/solo logic (matches backend logic)
+  - If any track is soloed, only soloed tracks play
+  - Muted tracks are excluded from playback
+- **Chord Update Lock Logic**: Fixed chord update endpoint to allow unlocking locked chords
+  - Previously, locked chords could not be updated at all, even to unlock them
+  - Now allows updates when: chord is unlocked, or update is trying to unlock, or only updating lock status
+  - Prevents updates to other fields when chord is locked (with clear error message)
+- **Arrangement Panel Fixes**: Fixed critical regressions preventing arrangement panel from working
+  - Fixed 404 error: corrected API endpoint URL from `/api/v1/projects/{id}/arrangement/panel` to
+    `/projects/{id}/arrangement/panel` (baseURL already includes `/api/v1`)
+  - Removed stale `ClipEditorModal` references from `ComposerView.vue` that were causing Vue warnings
+  - Removed undefined `selectedClipSegment` and `clipEditorOpen` properties
+  - Fixed click handler signature mismatch: `ArrangementCard` now correctly emits `(segment, shift)` instead of `(event,
+    segment)`
+  - Improved popover click handling: added `requestAnimationFrame` for DOM readiness and better overlay click detection
+  - Fixed empty space click handling: added `stopPropagation` to prevent event bubbling
+  - Fixed card ref collection: properly extracts element from Vue component ref
+  - All Vue warnings resolved: no more "Failed to resolve component" or "property not defined" errors
+  - Arrangement panel now loads successfully and displays cards correctly
+  - Click-to-edit popover now opens reliably on card click
+
+- **Middle Pane Rendering Regression**: Fixed broken middle track displays (Drums/Chords/Bass/Melody)
+  - PianoRoll now uses proper timing calculations (no hardcoded 1920 ticks/bar)
+  - ChordLane correctly displays chord events with proper positioning
+  - Both components now account for clip and track offsets
+  - Added ResizeObserver for dynamic container sizing
+  - Added dev diagnostics overlay (Ctrl+Shift+D) for debugging
+  - Centralized timing utilities in `frontend/src/music/timing.ts`
+  - Added visual event adapters for unified rendering
+  - Fixed container sizing issues (explicit heights, overflow handling)
+  - Added runtime validation for tick values (prevents NaN/undefined)
+- **Chord Generation Visibility**: Fixed chord generation to properly display in UI after generation
+- **Polyrhythm Offset Alignment**: Fixed polyrhythm lane rendering to respect clip and track offsets
+- **Tone.js Scheduling**: Fixed "Start time must be strictly greater" error by using proper musical time format and
+  sorting events
+- **Mute Toggle**: Fixed mute toggle in frontend to actually persist state and affect playback
+- **Playback Filtering**: Playback now correctly filters muted tracks and clips
+- **Export Filtering**: MIDI export now excludes muted tracks and clips
+
+### In Progress
+
+- Polyrhythm timing alignment fixes
+- Chord rendering and UI
+- Bass generation and UI
+
 ### Added (Previous)
-- **Polyrhythm Profiles**: Create and manage polyrhythm patterns with configurable steps, pulses, cycle beats, and rotation
+
+- **Polyrhythm Profiles**: Create and manage polyrhythm patterns with configurable steps, pulses, cycle beats, and
+  rotation
 - **Polyrhythm Generation Engine**: Deterministic polyrhythm event generation using Euclidean rhythm algorithm
-- **LCM Alignment**: Automatic alignment of multiple polyrhythm cycles using least common multiple for visualization and export
+- **LCM Alignment**: Automatic alignment of multiple polyrhythm cycles using least common multiple for visualization and
+  export
 - **Polyrhythm API**: Full CRUD endpoints for polyrhythm profiles (`/api/v1/polyrhythms`)
-- **Polyrhythm Preview**: Preview polyrhythm events before assigning to clips (`/api/v1/polyrhythms/preview/{project_id}`)
+- **Polyrhythm Preview**: Preview polyrhythm events before assigning to clips
+  (`/api/v1/polyrhythms/preview/{project_id}`)
 - **Clip Rhythm Modes**: Clips now support `standard`, `euclidean`, `polyrhythm`, and `polyrhythm_multi` grid modes
 - **MIDI Export Enhancement**: Improved fractional beat handling with deterministic rounding for polyrhythm events
 - **Polyrhythm UI**: Editor component for creating and managing polyrhythm profiles in the composer view
@@ -345,14 +361,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Ruff Configuration**: Enhanced ruff config for Python formatting and linting (backend)
 - **Documentation**: Comprehensive polyrhythms and polyrhythm lanes guides with examples
 
-### Changed
-- Clip model now includes `grid_mode` and `polyrhythm_profile_id` fields (legacy support maintained)
-- MIDI export now explicitly handles fractional beat positions with deterministic rounding
-- MIDI export now renders polyrhythm lanes to notes before export
-- Backend Makefile: Added `fmt` and `lint-fix` targets
-- Frontend package.json: Added `format`, `lint`, and `check` scripts using Biome
-
 ### Technical
+
 - Database migration `002_polyrhythms` adds `polyrhythm_profiles` table and extends `clips` table
 - Database migration `003_polyrhythm_lanes` adds `clip_polyrhythm_lanes` join table with data migration for legacy clips
 - Database migration `004_theory_overlay` adds `suggestion_runs`, `suggestions`, and `suggestion_commits` tables
@@ -361,7 +371,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Suggestion scoring algorithm combining theoretical correctness and context fit
 - Commit plan system for describing what will be created (clips, notes, chord events)
 - Tests for suggestion determinism, scoring stability, and commit behavior
-- New module `music/polyrhythm.py` with `CycleSpec`, `LaneSpec`, `render_to_events`, `render_lanes_to_events`, `lcm_resolution`, and `lcm_grid_for_lanes` utilities
+- New module `music/polyrhythm.py` with `CycleSpec`, `LaneSpec`, `render_to_events`, `render_lanes_to_events`,
+  `lcm_resolution`, and `lcm_grid_for_lanes` utilities
 - New module `services/polyrhythm.py` for rendering lanes to notes for export
 - Deterministic seed generation using `hashlib.blake2b` for stable hashing across Python sessions
 - Tests for polyrhythm determinism, LCM calculation, multi-lane rendering, and mute/solo behavior
@@ -369,6 +380,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.1.0] - YYYY-MM-DD
 
 ### Added
+
 - MkDocs documentation setup with Material theme
 - GitHub Pages automatic deployment
 - Pre-commit hooks configuration
@@ -376,4 +388,3 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 [Unreleased]: https://github.com/sempervent/generative-midi-workbench/compare/v0.1.0...HEAD
 [0.1.0]: https://github.com/sempervent/generative-midi-workbench/releases/tag/v0.1.0
-

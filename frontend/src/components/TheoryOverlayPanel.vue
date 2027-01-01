@@ -329,4 +329,3 @@ async function handleCommit(suggestion: Suggestion) {
   font-size: 12px;
 }
 </style>
-

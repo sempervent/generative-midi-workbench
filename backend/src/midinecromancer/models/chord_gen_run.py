@@ -67,4 +67,3 @@ class ChordGenSuggestion(Base):
         Index("ix_chord_gen_suggestions_run", "run_id"),
         Index("ix_chord_gen_suggestions_run_rank", "run_id", "rank"),
     )
-

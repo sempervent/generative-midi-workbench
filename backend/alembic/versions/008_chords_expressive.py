@@ -99,4 +99,3 @@ def downgrade() -> None:
     op.drop_column("chord_events", "voicing")
     op.drop_column("chord_events", "intensity")
     op.drop_column("chord_events", "duration_beats")
-

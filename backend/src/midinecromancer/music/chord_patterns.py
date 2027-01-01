@@ -256,4 +256,3 @@ def render_chord_event_to_notes(
         })
 
     return notes
-

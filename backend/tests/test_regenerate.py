@@ -122,4 +122,3 @@ async def test_regenerate_variation_produces_different(session, project, track, 
         pitches2 = [e["pitch"] for e in events2]
         # Allow for some overlap but not identical
         assert pitches1 != pitches2 or len(pitches1) != len(pitches2)
-

@@ -38,4 +38,3 @@ version:
 
 changelog:
 	cz changelog
-

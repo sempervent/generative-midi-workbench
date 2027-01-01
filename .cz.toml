@@ -70,4 +70,3 @@ change_type_map = {
     message = "List any issue closed by this change (e.g., \"Fixes #123\"):\n"
     filter = { type = "strip" }
     optional = true
-

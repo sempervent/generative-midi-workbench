@@ -20,7 +20,7 @@ depends_on: Union[str, Sequence[str], None] = None
 def upgrade() -> None:
     # Add mute field to clips
     op.add_column('clips', sa.Column('is_muted', sa.Boolean(), nullable=False, server_default='false'))
-    
+
     # Add solo field to clips (for consistency, though solo is primarily per-lane)
     op.add_column('clips', sa.Column('is_soloed', sa.Boolean(), nullable=False, server_default='false'))
 
@@ -28,4 +28,3 @@ def upgrade() -> None:
 def downgrade() -> None:
     op.drop_column('clips', 'is_soloed')
     op.drop_column('clips', 'is_muted')
-

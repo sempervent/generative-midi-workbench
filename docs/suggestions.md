@@ -1,10 +1,12 @@
 # Theory Overlay + Suggestion Engine
 
-MIDINecromancer includes a **Theory Overlay** that provides music-theory-aware suggestions for harmony, rhythm, and melody. You can audition suggestions before committing them to your composition.
+MIDINecromancer includes a **Theory Overlay** that provides music-theory-aware suggestions for harmony, rhythm,
+and melody. You can audition suggestions before committing them to your composition.
 
 ## What is the Theory Overlay?
 
 The Theory Overlay analyzes your current composition and suggests musical ideas that:
+
 - Follow music theory principles (circle-of-fifths, diatonic harmony, etc.)
 - Fit the current harmonic context
 - Can be previewed (auditioned) without saving
@@ -15,6 +17,7 @@ The Theory Overlay analyzes your current composition and suggests musical ideas 
 ### 1. Analysis
 
 The system analyzes your project to detect:
+
 - **Key and Mode**: Current harmonic center
 - **Harmonic Rhythm**: How often chords change
 - **Rhythmic Density**: Note density per track/lane
@@ -25,16 +28,19 @@ The system analyzes your project to detect:
 Based on the analysis, the engine generates ranked suggestions in three categories:
 
 #### Harmony Suggestions
+
 - **Next Chord**: Circle-of-fifths motion (V, IV)
 - **Cadence Ending**: Strong resolution (V→I, ii→V→I)
 - **Borrowed Chords**: Modal interchange (e.g., iv in major key)
 
 #### Rhythm Suggestions
+
 - **Ghost Notes**: Subtle off-beat accents
 - **Lane Rotation**: Shift polyrhythm patterns
 - **Density Variations**: Add or remove rhythmic events
 
 #### Melody Suggestions
+
 - **Arpeggiate Chord Tones**: Highlight harmonic structure
 - **Approach Notes**: Smooth melodic motion
 - **Motif Mutation**: Variations on existing patterns
@@ -42,6 +48,7 @@ Based on the analysis, the engine generates ranked suggestions in three categori
 ### 3. Audition
 
 Click **Audition** to hear a suggestion without saving:
+
 - Plays via Tone.js overlay
 - Does not modify your composition
 - Can be stopped/cleared
@@ -50,6 +57,7 @@ Click **Audition** to hear a suggestion without saving:
 ### 4. Commit
 
 Click **Commit** to permanently add a suggestion:
+
 - Creates new clips, notes, or chord events
 - Updates your composition
 - Marks suggestion as committed
@@ -74,6 +82,7 @@ Click **Commit** to permanently add a suggestion:
 ## Determinism
 
 Suggestions are **fully deterministic**. Given the same:
+
 - Project ID
 - Seed
 - Parameters (complexity, tension, density)
@@ -84,11 +93,13 @@ Suggestions are **fully deterministic**. Given the same:
 ### Seed Generation
 
 Each suggestion uses a deterministic seed derived from:
-```
+
+```text
 suggestion_seed = hash(base_seed, project_id, kind, index)
 ```
 
 This ensures:
+
 - Same inputs = same outputs
 - Different suggestion types = different patterns
 - Stable ranking and ordering
@@ -96,6 +107,7 @@ This ensures:
 ## Suggestion Scoring
 
 Suggestions are ranked by a **score** (0.0-1.0) that considers:
+
 - **Theoretical correctness**: Does it follow music theory?
 - **Context fit**: Does it match the current harmonic/rhythmic context?
 - **Complexity match**: Does it match the requested complexity level?
@@ -107,14 +119,17 @@ Higher scores appear first. Suggestions are sorted by score, then by title.
 Each suggestion includes a **commit plan** that describes what will be created:
 
 ### Harmony Commit Plans
+
 - `create_chord_event`: Creates a single chord event in a clip
 - `create_chord_events`: Creates multiple chord events (e.g., cadence)
 
 ### Rhythm Commit Plans
+
 - `append_notes`: Adds notes to an existing clip
 - `update_lane_rotation`: Modifies a polyrhythm lane
 
 ### Melody Commit Plans
+
 - `create_notes`: Creates notes in a new or existing clip
 
 ## Examples
@@ -196,4 +211,3 @@ POST /api/v1/suggestions/{suggestion_id}/commit
 - Suggestions are rule-based (not AI-generated)
 - Commit operations are one-way (no automatic undo)
 - Preview events are ephemeral (not saved until committed)
-

@@ -322,4 +322,3 @@ async def apply_chord_suggestion(
         "chords_created": len(created_chords),
         "chord_ids": created_chords,
     }
-

@@ -1,6 +1,7 @@
 # Docker Development & Production
 
-MIDINecromancer includes Docker Compose configurations for both development and production environments with migration gating and hot reload support.
+MIDINecromancer includes Docker Compose configurations for both development and production environments
+with migration gating and hot reload support.
 
 ## Overview
 
@@ -10,6 +11,7 @@ The Docker setup uses **Compose profiles** to separate dev and prod environments
 - **Prod profile**: Immutable images, static frontend, production server
 
 Both profiles include:
+
 - PostgreSQL database with persistent volume
 - Migration gating (backend starts only after migrations succeed)
 - Health checks and proper service dependencies
@@ -18,7 +20,7 @@ Both profiles include:
 
 - Docker Engine 20.10+
 - Docker Compose v2.0+
-- `.env` file (copy from `.env.example`)
+- Optional `.env` file (copy from `.env.example`; Compose already supplies the same defaults)
 
 ## Quick Start
 
@@ -32,15 +34,17 @@ docker compose --profile dev up --build
 ```
 
 This starts:
+
 1. **db**: PostgreSQL (healthy check)
 2. **migrate-dev**: Runs Alembic migrations (one-shot)
 3. **backend-dev**: FastAPI with hot reload (waits for migrations)
 4. **frontend-dev**: Vite dev server (waits for backend)
 
 Access:
-- Frontend: http://localhost:5173
-- Backend API: http://localhost:8000
-- API Docs: http://localhost:8000/docs
+
+- Frontend: <http://localhost:5173>
+- Backend API: <http://localhost:8000>
+- API Docs: <http://localhost:8000/docs>
 
 ### Production
 
@@ -52,14 +56,16 @@ docker compose --profile prod up --build -d
 ```
 
 This starts:
+
 1. **db**: PostgreSQL
 2. **migrate**: Runs migrations (one-shot)
 3. **backend**: Gunicorn + Uvicorn workers (waits for migrations)
 4. **frontend**: Nginx serving static assets (waits for backend)
 
 Access:
-- Frontend: http://localhost:80
-- Backend API: http://localhost:8000
+
+- Frontend: <http://localhost:80>
+- Backend API: <http://localhost:8000>
 
 ## Migration Gating
 
@@ -70,6 +76,7 @@ Both dev and prod profiles implement **migration gating**:
 3. Backend starts only after both conditions are met
 
 This ensures:
+
 - No backend starts with outdated schema
 - Migrations are idempotent (safe to run multiple times)
 - Clear failure if migrations fail
@@ -124,6 +131,7 @@ Edit files locally, see changes immediately in containers.
 ### Environment Variables
 
 Set in `.env`:
+
 ```bash
 POSTGRES_USER=midinecromancer
 POSTGRES_PASSWORD=midinecromancer
@@ -162,6 +170,7 @@ DATABASE_URL=postgresql+asyncpg://midinecromancer:midinecromancer@db:5432/midine
 ### Build Process
 
 Production images are built with:
+
 - **Backend**: Non-editable install (`uv sync --no-dev`)
 - **Frontend**: `npm run build` → static assets → nginx
 
@@ -174,12 +183,14 @@ No development dependencies or source code in production images.
 Multi-stage with `dev` and `prod` targets:
 
 **Dev target:**
+
 - Installs uv
 - `uv sync` (includes dev deps)
 - Bind-mount friendly
 - Runs `uvicorn --reload`
 
 **Prod target:**
+
 - `uv sync --no-dev` (production deps only)
 - Non-editable install
 - Gunicorn + Uvicorn workers
@@ -191,15 +202,18 @@ Multi-stage with `dev` and `prod` targets:
 Multi-stage with `dev`, `build`, and `prod` targets:
 
 **Dev target:**
+
 - Node 20 Alpine
 - `npm ci`
 - Runs Vite dev server
 
 **Build stage:**
+
 - `npm run build`
 - Outputs to `dist/`
 
 **Prod target:**
+
 - Nginx Alpine
 - Serves `dist/`
 - SPA routing config
@@ -261,6 +275,7 @@ docker compose --profile prod run --rm migrate
 ### Migrations Fail
 
 If migrations fail:
+
 1. Check logs: `docker compose logs migrate-dev` (or `migrate`)
 2. Backend will not start (by design)
 3. Fix migration issues, then restart
@@ -268,6 +283,7 @@ If migrations fail:
 ### Backend Won't Start
 
 Check dependencies:
+
 ```bash
 # Is database healthy?
 docker compose ps db
@@ -279,6 +295,7 @@ docker compose logs migrate-dev
 ### Port Conflicts
 
 Change ports in `.env`:
+
 ```bash
 BACKEND_PORT=8001
 FRONTEND_PORT=5174
@@ -288,6 +305,7 @@ POSTGRES_PORT=5433
 ### Hot Reload Not Working
 
 Ensure bind mounts are correct:
+
 ```bash
 docker compose --profile dev config | grep volumes
 ```
@@ -336,10 +354,10 @@ For production deployment:
 ## Image Sizes
 
 Approximate sizes:
+
 - **backend-dev**: ~500MB (includes dev tools)
 - **backend-prod**: ~200MB (production only)
 - **frontend-dev**: ~200MB (Node + dependencies)
 - **frontend-prod**: ~50MB (nginx + static assets)
 
 Production images are optimized for size and security.
-

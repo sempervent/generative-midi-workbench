@@ -4,15 +4,19 @@ The Arrangement Panel provides a DAW-like interface for organizing and editing c
 
 ## Contextual Editing
 
-The Arrangement Panel supports **contextual editing** - click directly on any clip or empty space to open a smart popover that allows you to edit, regenerate, transform, and audition changes without leaving the arrangement view.
+The Arrangement Panel supports **contextual editing** - click directly on any clip or empty space to open
+a smart popover that allows you to edit, regenerate, transform, and audition changes without leaving the
+arrangement view.
 
 ### Click Behavior
 
-**Click on existing card**
+#### Click on existing card
+
 - Opens Track Popover anchored to the card
 - Popover contains all editing controls for that clip
 
-**Click on empty space**
+#### Click on empty space
+
 - Opens "Create New" popover for that lane type
 - Allows you to create a new clip at the clicked position
 
@@ -21,6 +25,7 @@ The Arrangement Panel supports **contextual editing** - click directly on any cl
 The Track Popover is organized into four collapsible sections:
 
 #### Section A: Overview
+
 - Track kind icon + name
 - Start bar / length display (editable)
 - Intensity meter (editable via slider or vertical drag)
@@ -28,6 +33,7 @@ The Track Popover is organized into four collapsible sections:
 - Quick actions: Duplicate, Half-time, Double-time, Delete
 
 #### Section B: Generate / Regenerate
+
 - Seed display (lock/unlock)
 - Regenerate button with preview
 - Variation knob (0-1)
@@ -38,6 +44,7 @@ The Track Popover is organized into four collapsible sections:
 - **Cancel**: Reverts to original state
 
 #### Section C: Transform
+
 - Time scaling: Half time, Double time
 - Offset: Bars (+ / -) and fine offset (beats)
 - Swing: Amount and basis (8th / 16th)
@@ -47,27 +54,31 @@ All transforms preview live and are reversible before applying.
 
 #### Section D: Advanced (Kind-Specific)
 
-**Beats**
+##### Beats
+
 - Style selector (trap / boom bap / minimal / etc.)
 - Hat mode (straight / roll / skip)
 - Ghost note toggle
 - Pause probability
 - Accent strength
 
-**Chords**
+##### Chords
+
 - Projection / voicing selector
 - Inversion policy
 - Gate %
 - Strum (ms)
 - Humanize (ms)
 
-**Bass**
+##### Bass
+
 - Follow chords toggle
 - Octave range
 - Movement (static → walking)
 - Rhythm source (chords / drums / grid)
 
-**Melody**
+##### Melody
+
 - Scale lock
 - Register range
 - Leapiness
@@ -75,13 +86,15 @@ All transforms preview live and are reversible before applying.
 
 ## Overview
 
-The Arrangement Panel displays all clips in your project organized by track lanes (Beats, Chords, Bass, Melody). Each clip appears as a card that can be dragged, resized, and edited directly.
+The Arrangement Panel displays all clips in your project organized by track lanes (Beats, Chords, Bass,
+Melody). Each clip appears as a card that can be dragged, resized, and edited directly.
 
 ## Interaction & Shortcuts
 
 ### Card Interactions
 
 #### Drag to Move
+
 - Click and drag a card horizontally to change its start position
 - Cards snap to the current grid setting
 - Hold **Shift** while dragging to snap to 1 beat (fine control)
@@ -90,6 +103,7 @@ The Arrangement Panel displays all clips in your project organized by track lane
 - Tooltip displays: "Start: bar X"
 
 #### Resize
+
 - Drag the left edge to adjust both start position and length
 - Drag the right edge to adjust length only
 - Minimum length: 1 beat (or 1 bar if system enforces bars)
@@ -97,6 +111,7 @@ The Arrangement Panel displays all clips in your project organized by track lane
 - Tooltip displays: "Length: X bars"
 
 #### Multi-Select
+
 - **Shift+Click** to add/remove cards from selection
 - Selected cards are highlighted with a blue border
 - Multi-select works within the same lane only
@@ -105,6 +120,7 @@ The Arrangement Panel displays all clips in your project organized by track lane
 ### Grid Control
 
 The grid selector in the panel header controls snap resolution:
+
 - **1 bar** (default): Snap to whole bars
 - **1/2**: Snap to half bars
 - **1/4**: Snap to quarter bars
@@ -112,6 +128,7 @@ The grid selector in the panel header controls snap resolution:
 - **Off**: Free movement (quantized to nearest beat on drop)
 
 Grid affects:
+
 - Drag-to-move
 - Resize operations
 - Duplication offsets
@@ -127,6 +144,7 @@ Grid affects:
 ### Duplication
 
 Three ways to duplicate a clip:
+
 1. **Context menu** → Duplicate
 2. **Cmd/Ctrl + D**: Duplicate selected clip(s)
 3. **Alt-drag**: Drag with Alt pressed to create a copy
@@ -136,6 +154,7 @@ Duplicated clips are placed immediately after the original (respecting grid) and
 ### Time Scaling
 
 From context menu or editor:
+
 - **Half Time**: Doubles clip length, adjusts rhythm density
 - **Double Time**: Halves clip length, adjusts rhythm density inversely
 
@@ -144,11 +163,13 @@ Time scaling animates so you can see the change.
 ### Intensity & Expression
 
 Intensity is visualized through:
+
 - Card opacity (muted cards are dimmed)
 - Saturation (higher intensity = more vibrant)
 - Border thickness (proportional to intensity)
 
 To adjust intensity:
+
 - Click and drag vertically on the intensity badge
 - Hold **Shift** for fine control (0.01 steps)
 - Tooltip shows numeric value
@@ -156,12 +177,14 @@ To adjust intensity:
 ### Quick Toggles
 
 On card hover, quick action buttons appear:
+
 - **🔇 Mute**: Toggle mute state
 - **📋 Duplicate**: Quick duplicate
 
 ### Context Menu
 
 Right-click a card to access:
+
 - Duplicate
 - Half Time
 - Double Time
@@ -169,13 +192,15 @@ Right-click a card to access:
 
 ### Keyboard Shortcuts
 
-**Global (Arrangement Panel)**
+#### Global (Arrangement Panel)
+
 - **Cmd/Ctrl + D**: Duplicate selected clip(s)
 - **Escape**: Close popover/context menu, deselect all
 - **Delete**: Delete selected clips (if implemented)
 - **Shift + Click**: Multi-select clips
 
-**In Track Popover**
+#### In Track Popover
+
 - **Escape**: Close popover (with unsaved changes warning)
 - **Cmd/Ctrl + Enter**: Apply changes
 - **[ / ]**: Nudge start position by grid (when focused on start bar input)
@@ -184,6 +209,7 @@ Right-click a card to access:
 ### Editor Modal Shortcuts
 
 When the clip editor is open:
+
 - **←/→**: Nudge start position by grid
 - **↑/↓**: Adjust intensity
 - **H**: Half time
@@ -194,6 +220,7 @@ When the clip editor is open:
 ## Visual Feedback
 
 ### Animations
+
 - All state changes animate smoothly (150-220ms ease-out)
 - Cards slide into position after drag
 - Cards stretch during resize
@@ -201,11 +228,13 @@ When the clip editor is open:
 - Invalid moves trigger a subtle shake animation
 
 ### Error Handling
+
 - Invalid moves (overlaps, out-of-range) show shake animation
 - Tooltip explains why the move was rejected
 - Cards snap back to valid position
 
 ### Locked Cards
+
 - Locked cards show a lock icon
 - Drag and resize are disabled for locked cards
 - Tooltip explains on hover
@@ -213,6 +242,7 @@ When the clip editor is open:
 ## Performance
 
 The arrangement panel is optimized for performance:
+
 - No unnecessary re-renders during drag
 - Grid lines computed once per zoom level
 - Smooth 60fps interactions

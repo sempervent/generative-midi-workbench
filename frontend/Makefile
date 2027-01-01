@@ -17,4 +17,3 @@ lint:
 
 check:
 	npm run check
-

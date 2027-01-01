@@ -60,19 +60,19 @@ def render_chord_event_to_notes(
     # Use beats fields if available, otherwise fall back to ms (for backward compatibility)
     quarter_notes_per_bar = (project_context["time_signature_num"] * 4) / project_context["time_signature_den"]
     ticks_per_beat = PPQ  # 1 beat = 1 quarter note = PPQ ticks
-    
+
     if hasattr(chord_event, "strum_beats") and chord_event.strum_beats is not None:
         strum_beats = float(chord_event.strum_beats)
     else:
         # Fallback: convert ms to beats (approximate, requires BPM)
         strum_beats = (chord_event.strum_ms / 1000.0) * (bpm / 60.0) if chord_event.strum_ms > 0 else 0.0
-    
+
     if hasattr(chord_event, "humanize_beats") and chord_event.humanize_beats is not None:
         humanize_beats = float(chord_event.humanize_beats)
     else:
         # Fallback: convert ms to beats
         humanize_beats = (chord_event.humanize_ms / 1000.0) * (bpm / 60.0) if chord_event.humanize_ms > 0 else 0.0
-    
+
     strum_ticks = int(strum_beats * ticks_per_beat)
     humanize_ticks = int(humanize_beats * ticks_per_beat)
 
@@ -201,4 +201,3 @@ def apply_voicing(
     # Default: root position in middle octave
     octave = (min_octave + max_octave) // 2
     return [p + octave * 12 for p in pitch_classes if voicing_low <= p + octave * 12 <= voicing_high]
-

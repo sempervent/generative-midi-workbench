@@ -132,4 +132,3 @@ class ChordCommitResponse(BaseModel):
     clip_id: UUID
     notes_created: int
     notes_updated: int
-

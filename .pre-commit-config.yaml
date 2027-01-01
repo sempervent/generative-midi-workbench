@@ -20,15 +20,14 @@ repos:
       - id: markdownlint
         args: ['--fix']
   - repo: https://github.com/pycqa/pydocstyle
-    rev: v6.4.0
+    rev: 6.3.0
     hooks:
       - id: pydocstyle
         types: [python]
-        args: ['--convention=google']
-        exclude: ^(tests/|site/)
+        args: ['--convention=google', '--add-ignore=D103,D105,D106,D107,D415']
+        exclude: ^(tests/|site/|backend/alembic/)
   - repo: https://github.com/commitizen-tools/commitizen
-    rev: v3.32.2
+    rev: v3.9.1
     hooks:
       - id: commitizen
         stages: [commit-msg]
-

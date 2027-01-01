@@ -224,4 +224,3 @@ def generate_progression_candidates(
     candidates.sort(key=lambda c: c.score, reverse=True)
 
     return candidates
-

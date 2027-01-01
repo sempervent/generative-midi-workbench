@@ -65,4 +65,3 @@ def downgrade() -> None:
     op.drop_column("chord_events", "hit_params")
     op.drop_column("chord_events", "strum_curve")
     op.drop_column("chord_events", "offset_beats")
-

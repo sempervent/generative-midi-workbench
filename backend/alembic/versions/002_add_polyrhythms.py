@@ -56,4 +56,3 @@ def downgrade() -> None:
     op.drop_column('clips', 'grid_mode')
     op.drop_index('ix_polyrhythm_profiles_name', table_name='polyrhythm_profiles')
     op.drop_table('polyrhythm_profiles')
-

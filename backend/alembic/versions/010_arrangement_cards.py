@@ -21,10 +21,10 @@ depends_on: Union[str, Sequence[str], None] = None
 def upgrade() -> None:
     # Add intensity column (float, default 1.0)
     op.add_column('clips', sa.Column('intensity', sa.Float(), nullable=False, server_default='1.0'))
-    
+
     # Add params column (jsonb, default empty object)
     op.add_column('clips', sa.Column('params', postgresql.JSONB(astext_type=sa.Text()), nullable=False, server_default='{}'))
-    
+
     # Add index on (track_id, start_bar) for efficient ordering
     op.create_index('ix_clips_track_start', 'clips', ['track_id', 'start_bar'])
 
@@ -33,4 +33,3 @@ def downgrade() -> None:
     op.drop_index('ix_clips_track_start', table_name='clips')
     op.drop_column('clips', 'params')
     op.drop_column('clips', 'intensity')
-

@@ -47,4 +47,3 @@ class ClipChordSettings(Base):
         Index("ix_clip_chord_settings_clip_id", "clip_id"),
         Index("ix_clip_chord_settings_profile_id", "projection_profile_id"),
     )
-

@@ -30,4 +30,3 @@ class ChordProjectionProfile(Base):
     )
 
     __table_args__ = (Index("ix_chord_projection_profiles_kind", "kind"),)
-

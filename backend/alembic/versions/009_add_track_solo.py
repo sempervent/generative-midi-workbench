@@ -27,4 +27,3 @@ def upgrade() -> None:
 def downgrade() -> None:
     # Drop is_soloed column
     op.drop_column("tracks", "is_soloed")
-

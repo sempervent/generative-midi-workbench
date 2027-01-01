@@ -11,6 +11,7 @@ The Chord Modal v2 provides comprehensive chord generation and editing with two 
 The Generate tab allows you to create or replace chord progressions with full control:
 
 **Shared Header Controls** (available in both tabs):
+
 - **Key**: Select the project key (C, C#, D, etc.)
 - **Mode**: Select the scale mode (Ionian/Major, Dorian, Phrygian, Lydian, Mixolydian, Aeolian/Minor, Locrian)
 - **Style**: Choose a generation style (Rap Dark, Rap Bright, Neo Soul, Trap Minimal, Boom Bap, Cinematic, Ambient)
@@ -20,6 +21,7 @@ The Generate tab allows you to create or replace chord progressions with full co
 - **Lock Seed**: Keep seed constant across regenerations
 
 **Progression Controls**:
+
 - **Harmonic Rhythm**: How often chords change (every 1 bar, every 2 bars, every beat, syncopated)
 - **Chord Pool**: Source of chords (Diatonic only, Borrowed chords, Secondary dominants, Chromatic approach)
 - **Cadence Bias**: Slider (0-1) controlling cadence strength
@@ -29,6 +31,7 @@ The Generate tab allows you to create or replace chord progressions with full co
 - **Inversion Variance**: Slider (0-1) controlling inversion variety
 
 **Strum + Humanization** (Beat-based):
+
 - **Strum Duration**: Number input with quick buttons (0, 1/16, 1/8, 1/4, 1/2, 1 beat)
 - **Strum Direction**: Down, Up, Alternate, Random
 - **Humanize**: Range 0-0.25 beats for timing variation
@@ -36,7 +39,8 @@ The Generate tab allows you to create or replace chord progressions with full co
 - **Gate**: Duration fraction (0.1-1.0) controlling note length
 
 **Chord Hit Pattern** (NEW):
-- **Pattern Type**: 
+
+- **Pattern Type**:
   - Sustain (one hit, held)
   - Piano Stabs (repeated hits)
   - Guitar Strum (repeated strums with decay)
@@ -49,6 +53,7 @@ The Generate tab allows you to create or replace chord progressions with full co
 - **Offset**: Range -0.5 to +0.5 beats for push/pull timing
 
 **Output Options**:
+
 - **Apply Mode**: Replace Range, Insert into Empty Only, or Layer (new clip)
 - **Preview**: Audition generation without committing
 - **Apply**: Commit generation to project
@@ -59,6 +64,7 @@ The Generate tab allows you to create or replace chord progressions with full co
 The Edit/Insert tab provides manual chord selection and suggestions:
 
 **Chord Palette**:
+
 - **Diatonic Tab**: Shows all in-key chords (I, ii, iii, IV, V, vi, vii°)
 - **Borrowed Tab**: Shows parallel/relative key chords
 - Each chord chip displays:
@@ -68,6 +74,7 @@ The Edit/Insert tab provides manual chord selection and suggestions:
 - **Show Extensions**: Toggle to show 7ths/9ths or triads only
 
 **Suggested Chords Panel**:
+
 - **Load Suggestions**: Generate 8 contextual chord suggestions
 - Each suggestion shows:
   - Reason (Next chord, Cadence, Borrowed color, Tritone spice)
@@ -77,6 +84,7 @@ The Edit/Insert tab provides manual chord selection and suggestions:
   - Insert button (add to timeline)
 
 **Timeline Insert/Edit**:
+
 - List of chord slots across selected bar range
 - Each slot shows: start bar, chord, duration
 - Click slot to edit inline
@@ -108,6 +116,7 @@ Click the **"Generate Chords"** button in the composer view. This will:
 ### Chord Progression Algorithm
 
 The generator uses:
+
 - Circle of fifths motion (preferred)
 - Common progressions for the selected mode (major/ionian or minor/aeolian)
 - Cadence endings (V->I or ii->V->I)
@@ -116,6 +125,7 @@ The generator uses:
 ### Chord Storage
 
 Chords are stored as `ChordEvent` records with expressive fields:
+
 - `clip_id`: Links to the clip containing the chord
 - `start_tick`: Start position within the clip (relative to clip start)
 - `duration_tick`: Duration in ticks
@@ -140,6 +150,7 @@ Chords are stored as `ChordEvent` records with expressive fields:
 ### Chord Timeline
 
 The **Chord Timeline** panel (right side of composer view) displays:
+
 - All chord events from the chords track as interactive cards
 - Each card shows:
   - Roman numeral notation (e.g., "I", "vi")
@@ -158,6 +169,7 @@ The **Chord Timeline** panel (right side of composer view) displays:
 ### Chord Lane
 
 The **Chords** lane in the main arrangement view displays:
+
 - Chord events as colored blocks spanning their duration
 - Block color intensity reflects the chord's intensity parameter
 - Clicking a block opens the chord editor
@@ -167,6 +179,7 @@ The **Chords** lane in the main arrangement view displays:
 ### Chord Events in Arrangement
 
 Chord events are included in the arrangement API response:
+
 - `GET /api/v1/projects/{project_id}/arrangement`
 - Chords are nested under `tracks[].clips[].chord_events[]` with all expressive fields
 
@@ -177,6 +190,7 @@ The chord editor provides comprehensive controls for editing chord events.
 ### Diatonic Chord Picker
 
 When editing a chord, you can select from diatonic chords in the current key/mode:
+
 - **Diatonic tab**: Shows all in-key chords (I, ii, iii, IV, V, vi, vii° for major)
 - **Borrowed tab**: Shows chords from parallel/relative keys (e.g., bVII, bVI, iv in major)
 - Each chord chip shows:
@@ -197,6 +211,7 @@ You can insert chords directly into empty arrangement spaces:
 4. Chord is created at the clicked position with default settings
 
 Alternatively, use the full generation workflow:
+
 1. Click empty space in chords lane
 2. Configure generation parameters (style, complexity, tension, etc.)
 3. Click "Generate Options" to see suggestions
@@ -207,6 +222,7 @@ Alternatively, use the full generation workflow:
 ### Intensity
 
 Controls the velocity scaling of rendered notes:
+
 - Range: 0.0 (silent) to 1.0 (full velocity)
 - Default: 0.85
 - Applied as: `velocity = base_velocity * intensity`
@@ -214,6 +230,7 @@ Controls the velocity scaling of rendered notes:
 ### Voicing
 
 Determines how chord tones are arranged:
+
 - **root**: Standard root position in middle octave
 - **open**: Spread across wider range (root, 5th, 3rd)
 - **drop2**: Drop 2nd voice down an octave
@@ -222,6 +239,7 @@ Determines how chord tones are arranged:
 ### Strum
 
 Time spread between chord tones (beat-based):
+
 - Range: 0-2.0 beats
 - Default: 0.0 (all tones simultaneous)
 - Applied deterministically using project seed
@@ -232,6 +250,7 @@ Time spread between chord tones (beat-based):
 ### Humanize
 
 Adds subtle timing and velocity variation (beat-based):
+
 - `humanize_beats`: Timing jitter range (0-0.5 beats, typically 0-1/8 beat)
 - `velocity_jitter`: Velocity variation range (0-20)
 - Applied deterministically using project seed
@@ -241,6 +260,7 @@ Adds subtle timing and velocity variation (beat-based):
 ### Grid Quantization
 
 Chords snap to a grid quantum when moved or resized:
+
 - Default: 1 beat
 - Can be set per chord or project-wide
 - Ensures clean alignment with other musical elements
@@ -250,12 +270,14 @@ Chords snap to a grid quantum when moved or resized:
 ### Bass Generation
 
 Bass lines can be generated from chord progressions:
+
 - Bass notes follow chord roots
 - Timing aligns with chord changes
 
 ### Melody Generation
 
 Melody generation can use chord progressions for:
+
 - Chord tone targeting
 - Harmonic context
 - Scale selection
@@ -263,6 +285,7 @@ Melody generation can use chord progressions for:
 ### Suggestions
 
 The theory overlay suggestion engine uses chord progressions for:
+
 - Harmony suggestions (next chord, cadences)
 - Melody suggestions (chord tone arpeggios)
 

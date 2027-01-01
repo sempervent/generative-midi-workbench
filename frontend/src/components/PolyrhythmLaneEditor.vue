@@ -344,4 +344,3 @@ function getRatio(profile: PolyrhythmProfile): string {
   font-size: 14px;
 }
 </style>
-
