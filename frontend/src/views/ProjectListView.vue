@@ -253,4 +253,3 @@ function formatDate(dateString: string): string {
   background: #0052a3;
 }
 </style>
-

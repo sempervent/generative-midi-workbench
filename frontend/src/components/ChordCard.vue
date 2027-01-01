@@ -294,4 +294,3 @@ function handleResizeStart(e: MouseEvent) {
   background: rgba(78, 205, 196, 0.6);
 }
 </style>
-

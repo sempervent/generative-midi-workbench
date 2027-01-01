@@ -109,4 +109,3 @@ async def suggest_chords(
         context_key=project.key_tonic,
         context_mode=project.mode,
     )
-

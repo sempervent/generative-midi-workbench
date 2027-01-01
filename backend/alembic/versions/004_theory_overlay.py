@@ -70,4 +70,3 @@ def downgrade() -> None:
     op.drop_table('suggestions')
     op.drop_index('ix_suggestion_runs_project', table_name='suggestion_runs')
     op.drop_table('suggestion_runs')
-

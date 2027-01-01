@@ -446,4 +446,3 @@ class RegenerateService:
             "events": events,
             "clip_id": str(clip.id),
         }
-

@@ -128,4 +128,3 @@ def downgrade() -> None:
     op.drop_column("chord_events", "velocity_curve")
     op.drop_column("chord_events", "duration_gate")
     op.drop_column("chord_events", "pattern_type")
-

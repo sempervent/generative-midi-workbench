@@ -138,4 +138,3 @@ watch(
   margin-right: 6px;
 }
 </style>
-

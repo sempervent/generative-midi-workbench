@@ -70,4 +70,3 @@ backend/uv.lock
 backend/.venv/
 backend/__pycache__/
 backend/*.egg-info/
-

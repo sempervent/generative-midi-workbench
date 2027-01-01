@@ -730,4 +730,3 @@ function handleOverlayClick(event: MouseEvent) {
   font-style: italic;
 }
 </style>
-

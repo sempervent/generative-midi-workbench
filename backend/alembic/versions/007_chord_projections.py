@@ -96,4 +96,3 @@ def downgrade() -> None:
     # Drop tables
     op.drop_table("clip_chord_settings")
     op.drop_table("chord_projection_profiles")
-

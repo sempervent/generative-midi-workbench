@@ -152,4 +152,3 @@ function isStepActive(laneId: string, step: number): boolean {
   border-color: #4ecdc4;
 }
 </style>
-

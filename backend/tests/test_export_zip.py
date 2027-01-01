@@ -122,4 +122,3 @@ def test_export_zip_with_offsets(sample_project, sample_tracks):
 
     # Note: We can't easily verify offset application without parsing MIDI events,
     # but we can verify the export doesn't crash with offsets set
-

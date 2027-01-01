@@ -51,4 +51,3 @@ def test_apply_offsets_to_tick():
     # Negative offsets
     result = apply_offsets_to_tick(base_tick, -60, -120)
     assert result == 820
-

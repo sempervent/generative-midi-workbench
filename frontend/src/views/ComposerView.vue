@@ -827,4 +827,3 @@ function handleArrangementCardClick(segment: ArrangementSegment) {
   color: #aaa;
 }
 </style>
-

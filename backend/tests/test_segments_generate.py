@@ -159,4 +159,3 @@ async def test_generate_chords_produces_notes(session, project):
     for note in note_events:
         assert 0 <= note["pitch"] <= 127
         assert 0 < note["velocity"] <= 127
-

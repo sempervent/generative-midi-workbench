@@ -128,4 +128,3 @@ async def test_chord_strum_distributes_notes(session, project, clip):
         spread = start_ticks[-1] - start_ticks[0]
         expected_spread = int(0.5 * 480)  # 0.5 beats * 480 PPQ
         assert abs(spread - expected_spread) < 10  # Allow small tolerance
-

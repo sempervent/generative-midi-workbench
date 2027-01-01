@@ -1,7 +1,7 @@
 """Initial schema
 
 Revision ID: 001_initial
-Revises: 
+Revises:
 Create Date: 2024-01-01 00:00:00.000000
 
 """
@@ -111,4 +111,3 @@ def downgrade() -> None:
     op.drop_table('clips')
     op.drop_table('tracks')
     op.drop_table('projects')
-
