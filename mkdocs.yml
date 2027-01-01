@@ -1,8 +1,11 @@
-site_name: Your Project
-site_description: Starter template with MkDocs.
-site_url: https://<your-org-or-user>.github.io/<your-repo>/
-repo_url: https://github.com/<your-org-or-user>/<your-repo>
-repo_name: <your-repo>
+site_name: MIDINecromancer — Generative MIDI Workbench
+site_description: >-
+  Compose, preview, and export MIDI in the browser — local FastAPI backend,
+  PostgreSQL, theory-driven generation. Docs describe the app, not GitHub Pages hosting.
+site_url: https://sempervent.github.io/generative-midi-workbench/
+repo_url: https://github.com/sempervent/generative-midi-workbench
+repo_name: sempervent/generative-midi-workbench
+edit_uri: edit/main/docs/
 
 theme:
   name: material
@@ -10,14 +13,14 @@ theme:
     - navigation.instant
     - navigation.sections
     - content.code.copy
-    - content.action.edit # shows "Edit this page" if repo_url set
+    - content.action.edit
 
 nav:
   - Home: index.md
   - Getting Started: getting-started.md
   - Docker Setup: docker.md
   - Playback: playback.md
-  - Export: export.md
+  - Export MIDI: export.md
   - Chords: chords.md
   - Arrangement Panel: arrangement.md
   - Segment Generation: segments.md
@@ -38,5 +41,8 @@ markdown_extensions:
 
 plugins:
   - search
-# Add more later (e.g., mkdocstrings) without changing the template's core.
 
+extra:
+  footer_links:
+    parent_site: https://sempervent.github.io/
+    projects: https://sempervent.github.io/projects/
