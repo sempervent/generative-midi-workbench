@@ -108,6 +108,12 @@ This ensures:
 
 ## API Usage
 
+The frontend calls the paths below. On the current application revision (`aae62fe` / `main`),
+the lane router is mounted with an extra `/api/v1` prefix, so those exact URLs return 404.
+The process currently registers `/api/v1/api/v1/clips/{clip_id}/polyrhythm-lanes` and the
+matching update, delete, and preview routes. This documentation records that mismatch; it
+does not change application routing.
+
 ### List Lanes
 
 ```bash

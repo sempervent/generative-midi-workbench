@@ -56,7 +56,7 @@ The easiest way to run MIDINecromancer is using Docker Compose with dev or prod 
 #### Dev profile
 
 ```bash
-# Copy environment file
+# Copy environment file (optional: Compose already defines the same defaults)
 cp .env.example .env
 
 # Start all services with hot reload

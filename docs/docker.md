@@ -20,7 +20,7 @@ Both profiles include:
 
 - Docker Engine 20.10+
 - Docker Compose v2.0+
-- `.env` file (copy from `.env.example`)
+- Optional `.env` file (copy from `.env.example`; Compose already supplies the same defaults)
 
 ## Quick Start
 

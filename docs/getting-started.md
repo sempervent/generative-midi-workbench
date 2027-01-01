@@ -1,7 +1,7 @@
 # Getting Started
 
-Run **MIDINecromancer** on your machine. These steps match the repository `README.md`; verify flags with
-`make help` or `docker compose config` if your checkout differs.
+Run **MIDINecromancer** on your machine. These steps match `README.md`, `Makefile`, and
+`docker-compose.yml`. Confirm Compose interpolation with `docker compose --profile dev config`.
 
 ## Option A — Docker Compose (recommended)
 
@@ -10,9 +10,13 @@ cp .env.example .env
 docker compose --profile dev up --build
 ```
 
+Compose also starts with its built-in defaults if you skip the `.env` copy.
+
 - API: `http://localhost:8000` (OpenAPI at `/docs`)
 - UI: `http://localhost:5173`
 - Migrations run before the backend starts.
+
+The Compose frontend proxies `/api` to the `backend-dev` service. Prefer this path for a first run.
 
 See [Docker Setup](docker.md) for profiles and environment variables.
 
@@ -29,11 +33,15 @@ docker compose up -d db
 ```bash
 cd backend
 uv sync
+cp ../.env.example .env
 uv run alembic upgrade head
-uv run uvicorn midinecromancer.api.main:app --reload --port 8000
+uv run uvicorn midinecromancer.main:app --reload --port 8000
 ```
 
-Use a `.env` with `DATABASE_URL` pointing at the Compose Postgres service (see `README.md`).
+`midinecromancer.main:app` is the FastAPI application. The router module
+`midinecromancer.api.main` does not expose `app`.
+
+Keep `DATABASE_URL` pointed at localhost Postgres (`localhost:5432`), as in `.env.example`.
 
 ### Frontend
 
@@ -44,6 +52,10 @@ npm run dev
 ```
 
 Open the URL Vite prints (usually `http://localhost:5173`).
+
+`frontend/vite.config.ts` currently proxies `/api` to `http://backend-dev:8000`, which resolves
+inside the Compose network. A host-only `npm run dev` therefore needs Option A, or a proxy target
+that reaches the local API. This guide does not change that application setting.
 
 ## First useful outcome
 
