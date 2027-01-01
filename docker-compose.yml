@@ -1,5 +1,8 @@
 version: '3.8'
 
+x-db-url: &default-database-url >-
+  postgresql+asyncpg://${POSTGRES_USER:-midinecromancer}:${POSTGRES_PASSWORD:-midinecromancer}@db:5432/${POSTGRES_DB:-midinecromancer}
+
 services:
   # Base service: PostgreSQL database
   db:
@@ -30,7 +33,7 @@ services:
     container_name: midinecromancer-migrate-dev
     command: uv run alembic upgrade head
     environment:
-      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-midinecromancer}:${POSTGRES_PASSWORD:-midinecromancer}@db:5432/${POSTGRES_DB:-midinecromancer}
+      DATABASE_URL: *default-database-url
     depends_on:
       db:
         condition: service_healthy
@@ -48,7 +51,7 @@ services:
     container_name: midinecromancer-backend-dev
     command: uv run uvicorn midinecromancer.main:app --host 0.0.0.0 --port 8000 --reload
     environment:
-      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-midinecromancer}:${POSTGRES_PASSWORD:-midinecromancer}@db:5432/${POSTGRES_DB:-midinecromancer}
+      DATABASE_URL: *default-database-url
       ENVIRONMENT: development
       DEBUG: "true"
     ports:
@@ -95,7 +98,7 @@ services:
     container_name: midinecromancer-migrate
     command: alembic upgrade head
     environment:
-      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-midinecromancer}:${POSTGRES_PASSWORD:-midinecromancer}@db:5432/${POSTGRES_DB:-midinecromancer}
+      DATABASE_URL: *default-database-url
     depends_on:
       db:
         condition: service_healthy
@@ -111,7 +114,7 @@ services:
     container_name: midinecromancer-backend
     command: gunicorn midinecromancer.main:app -w 4 -k uvicorn.workers.UvicornWorker -b 0.0.0.0:8000
     environment:
-      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-midinecromancer}:${POSTGRES_PASSWORD:-midinecromancer}@db:5432/${POSTGRES_DB:-midinecromancer}
+      DATABASE_URL: *default-database-url
       ENVIRONMENT: production
       DEBUG: "false"
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost}
@@ -125,7 +128,11 @@ services:
     restart: unless-stopped
     init: true
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health').read()"]
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://localhost:8000/health').read()
       interval: 30s
       timeout: 10s
       start_period: 5s
