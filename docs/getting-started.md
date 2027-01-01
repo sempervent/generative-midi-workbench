@@ -1,6 +1,7 @@
 # Getting Started
 
-Run **MIDINecromancer** on your machine. These steps match the repository `README.md`; verify flags with `make help` or `docker compose config` if your checkout differs.
+Run **MIDINecromancer** on your machine. These steps match the repository `README.md`; verify flags with
+`make help` or `docker compose config` if your checkout differs.
 
 ## Option A — Docker Compose (recommended)
 

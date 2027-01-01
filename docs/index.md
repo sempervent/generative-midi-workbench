@@ -3,11 +3,11 @@ title: MIDINecromancer
 description: Make a short chord or rhythm segment, preview in the browser, arrange, and export Standard MIDI files.
 ---
 
-# MIDINecromancer (Generative MIDI Workbench)
+**MIDINecromancer** is a full-stack generative MIDI composition workbench: FastAPI + PostgreSQL
+backend, Vue frontend, Web MIDI and Tone.js playback, and **MIDI export** to `.mid` or per-track ZIP.
 
-**MIDINecromancer** is a full-stack generative MIDI composition workbench: FastAPI + PostgreSQL backend, Vue frontend, Web MIDI and Tone.js playback, and **MIDI export** to `.mid` or per-track ZIP.
-
-This site documents how to **run the application locally**. GitHub Pages hosts **documentation only** — not the API or audio engine.
+This site documents how to **run the application locally**. GitHub Pages hosts **documentation only**
+— not the API or audio engine.
 
 ## Start here
 

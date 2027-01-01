@@ -1,10 +1,13 @@
 # Polyrhythm Lanes (Multi-Cycle)
 
-MIDINecromancer supports **multi-lane polyrhythms**, allowing a single clip to run multiple independent rhythmic cycles simultaneously. This enables complex, layered rhythms where different instruments (kick, snare, hi-hat, etc.) each follow their own polyrhythmic pattern, all aligned to a shared LCM grid.
+MIDINecromancer supports **multi-lane polyrhythms**, allowing a single clip to run multiple independent rhythmic
+cycles simultaneously. This enables complex, layered rhythms where different instruments (kick, snare, hi-hat,
+etc.) each follow their own polyrhythmic pattern, all aligned to a shared LCM grid.
 
 ## What are Polyrhythm Lanes?
 
 A **polyrhythm lane** is an independent rhythmic cycle within a clip. Each lane has:
+
 - A **polyrhythm profile** (steps, pulses, cycle beats, rotation, swing)
 - A **MIDI pitch** (which note to play)
 - A **velocity** (how hard to hit)
@@ -15,7 +18,7 @@ Multiple lanes in the same clip run simultaneously, creating complex polyrhythmi
 
 ### Example: 3-Lane Polyrhythm
 
-```
+```text
 Lane 1 (Kick):  3:2 pattern (3 steps, 2 pulses, 2 beats)
 Lane 2 (Snare): 4:3 pattern (4 steps, 3 pulses, 4 beats)
 Lane 3 (Hat):   7:4 pattern (7 steps, 4 pulses, 4 beats)
@@ -25,7 +28,8 @@ All three lanes play at once, creating a rich, shifting rhythm.
 
 ## LCM Alignment
 
-When multiple lanes coexist, MIDINecromancer calculates the **Least Common Multiple (LCM)** of all lane step counts to create a unified grid for:
+When multiple lanes coexist, MIDINecromancer calculates the **Least Common Multiple (LCM)** of all lane step
+counts to create a unified grid for:
 
 1. **Visualization**: The piano roll shows a grid aligned to the LCM
 2. **Playback**: Events are scheduled on the LCM grid
@@ -34,6 +38,7 @@ When multiple lanes coexist, MIDINecromancer calculates the **Least Common Multi
 ### Example LCM Calculation
 
 If you have lanes with:
+
 - Lane 1: 3 steps
 - Lane 2: 4 steps
 - Lane 3: 5 steps
@@ -72,6 +77,7 @@ The LCM is 60 (3 × 4 × 5), so the visualization grid will show 60 subdivisions
 ## Determinism Guarantees
 
 Multi-lane polyrhythms are **fully deterministic**. Given the same:
+
 - Project seed
 - Clip ID
 - Lane IDs and order
@@ -83,11 +89,13 @@ Multi-lane polyrhythms are **fully deterministic**. Given the same:
 ### Seed Generation
 
 Each lane uses a deterministic seed derived from:
-```
+
+```text
 lane_seed = base_seed XOR hash(clip_id) XOR hash(lane_id) XOR seed_offset
 ```
 
 This ensures:
+
 - Same inputs = same outputs
 - Different lanes = different patterns (even with same profile)
 - Seed offsets allow controlled variation
@@ -128,6 +136,7 @@ POST /api/v1/polyrhythms/preview-lanes?project_id=...&clip_id=...
 ```
 
 Returns:
+
 - `lanes`: Lane metadata with ratios
 - `events`: Merged event list (sorted by tick, order, pitch)
 - `grid_spec`: LCM grid specification
@@ -135,6 +144,7 @@ Returns:
 ## Legacy Mode Support
 
 Clips created with the old single-profile polyrhythm mode are automatically migrated:
+
 - Existing `polyrhythm_profile_id` → creates a default lane
 - Grid mode `polyrhythm` → works with legacy profile
 - Grid mode `polyrhythm_multi` → uses lanes
@@ -143,7 +153,7 @@ Clips created with the old single-profile polyrhythm mode are automatically migr
 
 ### Techno Pattern
 
-```
+```text
 Lane 1 (Kick):  4:4 (steady quarter notes)
 Lane 2 (Hat):   5:4 (5 steps, 4 pulses, 4 beats)
 Lane 3 (Perc):  7:4 (7 steps, 4 pulses, 4 beats)
@@ -153,7 +163,7 @@ Creates a driving techno feel with shifting hi-hat and percussion patterns over 
 
 ### Latin Clave
 
-```
+```text
 Lane 1 (Clave): 3:2 (classic clave pattern)
 Lane 2 (Bass):  4:3 (bass line)
 Lane 3 (Perc):  5:4 (shaker)
@@ -163,7 +173,7 @@ Traditional Latin rhythm with multiple interlocking patterns.
 
 ### Complex Polyrhythm
 
-```
+```text
 Lane 1: 3:2 (2 beats)
 Lane 2: 4:3 (3 beats)
 Lane 3: 5:4 (4 beats)
@@ -174,7 +184,9 @@ Creates a complex, shifting polyrhythm where patterns phase in and out of alignm
 
 ## MIDI Export
 
-When exporting, lanes are rendered to notes using the same deterministic algorithm. The exported MIDI file contains all lane events aligned to the LCM grid, ensuring:
+When exporting, lanes are rendered to notes using the same deterministic algorithm. The exported MIDI file
+contains all lane events aligned to the LCM grid, ensuring:
+
 - Stable tick positions
 - Correct playback in external software
 - No timing drift
@@ -193,4 +205,3 @@ When exporting, lanes are rendered to notes using the same deterministic algorit
 3. **Leverage Roles**: Use instrument roles to organize lanes (kick, snare, hat, etc.)
 4. **Test Export**: Always verify MIDI export sounds correct in external software
 5. **LCM Awareness**: Very high LCM values (e.g., 60+) may create dense grids; consider simplifying
-

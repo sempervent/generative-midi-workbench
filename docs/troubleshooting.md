@@ -42,7 +42,8 @@ This document covers common issues and how to diagnose and fix them.
 
 **Problem**: Backend returns new fields but frontend types/parsing don't match.
 
-**Fix**: 
+**Fix**:
+
 - Compare `backend/src/midinecromancer/schemas/arrangement.py` with `frontend/src/types.ts`
 - Ensure all fields in `ChordEventInArrangement` are in `ChordEvent` interface
 - Add runtime validation in dev mode
@@ -52,6 +53,7 @@ This document covers common issues and how to diagnose and fix them.
 **Problem**: Hardcoded ticks-per-bar (e.g., `1920`) doesn't match actual time signature.
 
 **Fix**:
+
 - Use `frontend/src/music/timing.ts` utilities
 - Never hardcode `1920` or assume 4/4 time
 - Always pass `timeSignatureNum` and `timeSignatureDen` to components
@@ -61,6 +63,7 @@ This document covers common issues and how to diagnose and fix them.
 **Problem**: Canvas/container has `height: 0` or `width: 0` due to CSS.
 
 **Fix**:
+
 - Inspect computed styles in DevTools
 - Ensure parent containers have explicit height
 - Use `ResizeObserver` to handle dynamic sizing
@@ -71,6 +74,7 @@ This document covers common issues and how to diagnose and fix them.
 **Problem**: State changes don't trigger re-render.
 
 **Fix**:
+
 - Ensure computed properties depend on reactive sources
 - Use immutable updates (replace arrays, don't mutate)
 - Check Vue DevTools for reactive dependencies
@@ -97,6 +101,7 @@ After fixes, verify:
 ### Diagnosis
 
 1. Check `ChordLane.vue` computed `chords`:
+
    ```javascript
    // In browser console
    chords.value.length // Should be > 0
@@ -104,6 +109,7 @@ After fixes, verify:
    ```
 
 2. Verify timing calculation:
+
    ```javascript
    // Check absolute start tick calculation
    chord.start_tick // Should be valid number
@@ -131,6 +137,7 @@ After fixes, verify:
 ### Diagnosis
 
 1. Check `PianoRoll.vue` computed `visualEvents`:
+
    ```javascript
    visualEvents.value.length // Should match note count
    ```
@@ -168,4 +175,3 @@ After fixes, verify:
 - Debounce bar range updates
 - Cache computed values where appropriate
 - Use `requestAnimationFrame` for canvas updates
-

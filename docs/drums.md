@@ -5,6 +5,7 @@ MIDINecromancer provides producer-grade drum generation with extensive customiza
 ## Generation Parameters
 
 ### Style
+
 - **boom_bap**: Classic hip-hop feel (kick on 1 and 3, snare on 2 and 4)
 - **trap**: Modern trap patterns (more syncopated, heavier 808s)
 - **drill**: UK drill style (aggressive, dense patterns)
@@ -83,6 +84,6 @@ You can regenerate drums with different parameters:
 4. Apply to commit to database
 
 Regeneration uses deterministic seeding, so:
+
 - Same seed + same params = same result
 - Different seed or variation = different but coherent pattern
-

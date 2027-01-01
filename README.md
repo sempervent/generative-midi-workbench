@@ -1,6 +1,8 @@
 # MIDINecromancer
 
-A full-stack generative MIDI composition workbench that lets you create, edit, and play back MIDI compositions in the browser. The system uses music theory constraints (circle-of-fifths, diatonic harmony) to generate intelligent drum patterns, chord progressions, basslines, and melodies.
+A full-stack generative MIDI composition workbench that lets you create, edit, and play back MIDI
+compositions in the browser. The system uses music theory constraints (circle-of-fifths, diatonic harmony)
+to generate intelligent drum patterns, chord progressions, basslines, and melodies.
 
 ## Features
 
@@ -22,6 +24,7 @@ A full-stack generative MIDI composition workbench that lets you create, edit, a
 ## Tech Stack
 
 ### Backend
+
 - **Python 3.12+** with `uv` for package management
 - **FastAPI** for REST API
 - **SQLAlchemy 2.0** (async) for database ORM
@@ -30,6 +33,7 @@ A full-stack generative MIDI composition workbench that lets you create, edit, a
 - **mido** for MIDI file generation
 
 ### Frontend
+
 - **Vue 3** with TypeScript
 - **Vite** for build tooling
 - **Pinia** for state management
@@ -49,7 +53,7 @@ A full-stack generative MIDI composition workbench that lets you create, edit, a
 
 The easiest way to run MIDINecromancer is using Docker Compose with dev or prod profiles.
 
-#### Development
+#### Dev profile
 
 ```bash
 # Copy environment file
@@ -62,9 +66,10 @@ docker compose --profile dev up --build
 ```
 
 This starts:
+
 - PostgreSQL database
-- Backend with hot reload (http://localhost:8000)
-- Frontend with Vite HMR (http://localhost:5173)
+- Backend with hot reload (<http://localhost:8000>)
+- Frontend with Vite HMR (<http://localhost:5173>)
 - Automatic migrations before backend starts
 
 #### Production
@@ -162,7 +167,7 @@ The frontend will be available at `http://localhost:5173`.
 
 ## Project Structure
 
-```
+```text
 midinecromancer/
 ├── backend/
 │   ├── src/midinecromancer/
@@ -190,6 +195,7 @@ midinecromancer/
 ## API Endpoints
 
 ### Projects
+
 - `POST /api/v1/projects` - Create project
 - `GET /api/v1/projects` - List projects
 - `GET /api/v1/projects/{id}` - Get project
@@ -197,6 +203,7 @@ midinecromancer/
 - `GET /api/v1/projects/{id}/arrangement` - Get full arrangement
 
 ### Generation
+
 - `POST /api/v1/projects/{id}/generate/full` - Generate full arrangement
 - `POST /api/v1/projects/{id}/generate/drums` - Generate drums
 - `POST /api/v1/projects/{id}/generate/chords` - Generate chords
@@ -204,6 +211,7 @@ midinecromancer/
 - `POST /api/v1/projects/{id}/generate/melody` - Generate melody
 
 ### Export
+
 - `GET /api/v1/projects/{id}/export/midi` - Export as MIDI file
 - `GET /api/v1/projects/{id}/export/json` - Export as JSON
 
@@ -215,6 +223,7 @@ uv run pytest
 ```
 
 Tests include:
+
 - Music theory utilities
 - Deterministic generation (same seed = same output)
 - MIDI export validation
@@ -246,6 +255,7 @@ MIT License - see LICENSE file for details.
 ## Contributing
 
 This is an MVP implementation. Future enhancements could include:
+
 - More sophisticated music theory (borrowed chords, modal interchange)
 - Advanced rhythm patterns
 - MIDI editing in the UI
